@@ -1,0 +1,32 @@
+__pycache__/
+*.py[cod]
+
+.venv/
+venv/
+env/
+.env
+.env.*
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+*.log
+streamlit*.out.log
+streamlit*.err.log
+run_streamlit_local.ps1
+
+.streamlit/secrets.toml
+
+# Keep historical/internal prototypes out of the public portfolio package.
+legacy/
+
+# Guard rails for accidental private data drops.
+data/raw/
+data/private/
+data/internal/
+*.xlsx
+*.xlsm
+
+.DS_Store
+Thumbs.db
