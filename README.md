@@ -4,6 +4,10 @@ Experimental modal analysis toolkit for demonstrating structural dynamics work i
 
 This repository presents a self-contained Streamlit workflow plus a reusable analysis core (`modal_portfolio.py`) for modal-analysis demonstrations:
 
+![ModalAnalysis overview](docs/assets/modal-analysis-overview.png)
+
+![Mode shape visualization](docs/assets/modal-analysis-mode-shape.png)
+
 - SIMO and MIMO input topologies, from FRF CSVs or time-history data,
 - initial pole detection with an LSCF stabilization diagram, CMIF, and band indicators,
 - differential-iteration modal fitting with shared poles across all inputs (MIMO),
