@@ -16,8 +16,8 @@ estimation, pole detection, SIMO/MIMO fitting, mode shapes, strain):
 
 Run:  python make_synthetic_sample.py [output_dir]
 """
-from pathlib import Path
 import sys
+from pathlib import Path
 
 import numpy as np
 import pandas as pd

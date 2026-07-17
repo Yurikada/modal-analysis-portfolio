@@ -1,17 +1,8 @@
-"""Structural modification smoke tests.
-
-Run from the project root:
-    python validation/test_structural_modification.py
-"""
+"""Structural modification regression tests."""
 from pathlib import Path
-import sys
 
 import numpy as np
 import pandas as pd
-
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
 
 from modal_portfolio import (
     _beam_global_stiffness,
@@ -23,9 +14,10 @@ from modal_portfolio import (
     simulate_structural_modification,
 )
 
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
-def main() -> None:
-    root = PROJECT_ROOT
+
+def test_beam_global_stiffness_is_symmetric() -> None:
     element = pd.Series(
         {
             "E": 2.0e11,
@@ -41,6 +33,9 @@ def main() -> None:
     assert stiffness.shape == (12, 12)
     assert np.allclose(stiffness, stiffness.T, atol=1e-6)
 
+
+def test_structural_modification_outputs_consistent_shapes() -> None:
+    root = PROJECT_ROOT
     frf = read_frequency_response_csv(
         root / "data/sample/sample_FRF_synth_X.csv", measured_mode=1, input_name="synth X"
     )
@@ -68,8 +63,7 @@ def main() -> None:
     assert result.reduced_mass.shape == result.reduced_stiffness.shape
     assert result.reduced_mass.shape[0] == len(result.connected_labels)
     assert np.isfinite(result.modal_summary["Baseline fn [Hz]"]).all()
-    print("structural modification smoke tests passed")
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit("Run these checks with pytest: python -m pytest validation/test_structural_modification.py")

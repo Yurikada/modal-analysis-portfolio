@@ -1,0 +1,12 @@
+[tool.pytest.ini_options]
+testpaths = ["validation"]
+pythonpath = ["."]
+python_files = ["test_*.py", "compare_*.py"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+ignore = ["E501"]

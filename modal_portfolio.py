@@ -3,15 +3,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from io import StringIO
 from pathlib import Path
-from typing import BinaryIO
 
 import numpy as np
 import pandas as pd
-from scipy import linalg
-from scipy import signal
-from scipy import sparse
+from scipy import linalg, signal, sparse
 from scipy.signal import find_peaks
-
 
 TRANSLATION_DOFS = (1, 2, 3)
 ROTATION_DOFS = (4, 5, 6)
@@ -1121,16 +1117,16 @@ def _beam_rotation_matrix(p1: np.ndarray, p2: np.ndarray, angle: float) -> np.nd
     length = float(np.linalg.norm(delta))
     if length <= _EPS:
         return np.eye(3)
-    l, m, n = delta / length
-    norm_horz = float(np.sqrt(l * l + m * m))
+    lx, ly, lz = delta / length
+    norm_horz = float(np.sqrt(lx * lx + ly * ly))
     if norm_horz < 1.0e-10:
-        trans = np.array([[0.0, 0.0, n], [n, 0.0, 0.0], [0.0, 1.0, 0.0]])
+        trans = np.array([[0.0, 0.0, lz], [lz, 0.0, 0.0], [0.0, 1.0, 0.0]])
     else:
         trans = np.array(
             [
-                [l, m, n],
-                [-m / norm_horz, l / norm_horz, 0.0],
-                [-l * n / norm_horz, -m * n / norm_horz, norm_horz],
+                [lx, ly, lz],
+                [-ly / norm_horz, lx / norm_horz, 0.0],
+                [-lx * lz / norm_horz, -ly * lz / norm_horz, norm_horz],
             ]
         )
     c = np.cos(angle)

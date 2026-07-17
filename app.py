@@ -20,25 +20,23 @@ from modal_portfolio import (
     fit_modal_parameters,
     fit_modal_parameters_mimo,
     frequency_response_from_time_csv,
-    input_participation_table,
-    lscf_stabilization,
-    simo_indicator,
     frf_shape_at_frequency,
     infer_node_dof_columns,
+    input_participation_table,
     load_elements,
     load_nodes,
+    lscf_stabilization,
     mac_matrix,
     modal_summary,
     mode_displacement_shape,
     mode_shape_table,
     modification_template,
-    oma_contribution,
     read_frequency_response_csv,
     select_frequency_band,
+    simo_indicator,
     simulate_structural_modification,
     strain_summary,
 )
-
 
 ROOT = Path(__file__).resolve().parent
 SAMPLE_DIR = ROOT / "data" / "sample"
