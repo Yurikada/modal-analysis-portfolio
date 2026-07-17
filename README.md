@@ -1,6 +1,19 @@
 # Modal Analysis Portfolio
 
-Experimental modal analysis toolkit for demonstrating structural dynamics work in a public portfolio.
+[![CI](https://github.com/Yurikada/modal-analysis-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/Yurikada/modal-analysis-portfolio/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/app-Streamlit-ff4b4b.svg)](https://streamlit.io/)
+
+**Live demo:** [open the Streamlit app](https://modal-analysis-portfolio-af6875oymekgugugcy7tsx.streamlit.app/)
+
+Experimental modal analysis toolkit for demonstrating structural dynamics work in a public portfolio. The project combines a Streamlit analysis UI, a reusable Python modal-analysis core, and a reproducible synthetic benchmark with known ground truth.
+
+Portfolio highlights:
+
+- shared-pole MIMO modal fitting that can recover modes missed by single-input SIMO setups,
+- LSCF stabilization, CMIF, and band/MIF pole-detection workflows for measured FRF data,
+- mode-shape, MAC, strain, rotational-DOF, and structural-modification views in one app,
+- synthetic validation data and pytest/GitHub Actions checks for repeatable verification.
 
 This repository presents a self-contained Streamlit workflow plus a reusable analysis core (`modal_portfolio.py`) for modal-analysis demonstrations:
 
@@ -99,12 +112,14 @@ The Modification tab provides a modal-projection structural-change workflow: dow
 
 ## Validation
 
-Reproducible scripts under `validation/` (run from the project root):
+Reproducible pytest checks under `validation/` exercise the SIMO/MIMO fitting behavior, noise robustness, bundled tower sample, and structural-modification path:
 
 ```powershell
-python validation/compare_simo_mimo.py            # SIMO vs MIMO on synthetic systems + the bundled tower sample
-python validation/test_structural_modification.py # modification simulation regression (synthetic tower)
+pip install -r requirements.txt -r requirements-dev.txt
+pytest -q
 ```
+
+For a verbose comparison report, run `python validation/compare_simo_mimo.py`.
 
 ## Directory Layout
 
