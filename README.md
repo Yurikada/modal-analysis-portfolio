@@ -6,6 +6,11 @@
 
 **Live demo:** [open the Streamlit app](https://modal-analysis-portfolio-af6875oymekgugugcy7tsx.streamlit.app/)
 
+> Streamlit Community Cloud may put the app to sleep after inactivity. If the
+> wake-up page appears, select **Yes, get this app back up!** and allow about
+> 30 seconds for the bundled synthetic example to load. No sign-in or private
+> dataset is required.
+
 Experimental modal analysis toolkit for demonstrating structural dynamics work in a public portfolio. The project combines a Streamlit analysis UI, a reusable Python modal-analysis core, and a reproducible synthetic benchmark with known ground truth.
 
 Portfolio highlights:
