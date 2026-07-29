@@ -28,6 +28,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt -r requirements-dev.txt
 
+      - name: Validate Markdown math
+        run: python validation/markdown_math.py
+
       - name: Lint
         run: ruff check .
 
