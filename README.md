@@ -1,5 +1,11 @@
 # Modal Analysis Portfolio
 
+実験モード解析を、正解値付き合成データで試せるPythonツールキットです。LSCF・CMIFによる極検出、共有ポールMIMOフィッティング、モード形状の表示を備えています。
+
+**入口:** [ブラウザで試す](https://modal-analysis-portfolio-af6875oymekgugugcy7tsx.streamlit.app/) · [ローカルで起動](#quick-start) · [検証スクリプト](#validation) · [理論ノート](#theory-notes)
+
+以下の数値結果は同梱の合成系に対する検証です。回転自由度の推定と構造変更の予測には、それぞれ記載した近似と適用限界があります。
+
 [![CI](https://github.com/Yurikada/modal-analysis-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/Yurikada/modal-analysis-portfolio/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/app-Streamlit-ff4b4b.svg)](https://streamlit.io/)
